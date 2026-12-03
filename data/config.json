@@ -1,0 +1,42 @@
+{
+  "whatsapp": "573189843657",
+  "mensaje_whatsapp": "Hola, quiero información sobre la Maestría en Creación de Experiencias Digitales UX de Icesi.",
+  "url_programa": "https://www.icesi.edu.co/programas/ingenieria-diseno-y-ciencias-aplicadas/maestria-en-creacion-de-experiencias-digitales-ux/",
+  "director": "nestor-tobar",
+  "paises": {
+    "Colombia": "CO",
+    "Chile": "CL",
+    "México": "MX",
+    "Perú": "PE"
+  },
+  "mosaico_portada": [
+    [
+      "alexandra-mengoni-leon",
+      "nicolas-salom"
+    ],
+    [
+      "valeria-ledesma",
+      "rodrigo-vera"
+    ],
+    [
+      "andrea-zamora",
+      "miguel-angel-rodrigo-juarez"
+    ]
+  ],
+  "organizaciones": [
+    "EPAM Systems",
+    "NTT DATA",
+    "BCP",
+    "Walmart",
+    "ChileAtiende",
+    "Universidad Católica de Chile",
+    "Monks",
+    "DesignOps Latam",
+    "Globant",
+    "Accenture",
+    "Kushki",
+    "IDA",
+    "Ilógica",
+    "Universidad de Monterrey"
+  ]
+}
