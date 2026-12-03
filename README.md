@@ -63,7 +63,7 @@ Con el plan gratuito de GitHub, Pages requiere que el repositorio sea público.
 
 - Son **mentores**, no profesores.
 - Azul `#5454e9`, amarillo `#e4eb60`, Plus Jakarta Sans.
-- Tarjetas sin bordes redondeados.
+- Tarjetas y botones sin bordes redondeados.
 - Banderas en SVG, sin emojis.
 
 ## Antes de hacerlo público
