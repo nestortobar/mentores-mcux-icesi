@@ -1,4 +1,4 @@
-import base64, json, os, html, pathlib
+import base64, json, os, html, pathlib, re
 from urllib.parse import quote
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 os.chdir(ROOT)  # todas las rutas son relativas a la raíz del repositorio
@@ -44,7 +44,16 @@ by={m['slug']:(i,m) for i,m in enumerate(MENTORS)}
 cols=CFG['mosaico_portada']
 mosaic=''.join('<div class="col">'+''.join(f'<button type="button" class="tile" data-i="{by[s][0]}" aria-label="Ver perfil de {e(by[s][1]["name"])}">{art(by[s][1])}<span class="cap"><b>{e(by[s][1]["name"].replace(" Miguel Ángel",""))}</b>{e(by[s][1]["role"])}</span></button>' for s in c)+'</div>' for c in cols)
 places=CFG['organizaciones']
-strip=''.join(f'<li>{p}</li>' for p in places)
+# Franja de marcas: solo aparecen las que tienen archivo en assets/logos/. Mismo área visual para todas.
+LOGOS=''; strip=''; strip2=''
+for o in places:
+    f=pathlib.Path('assets/logos')/f"{o['logo']}.svg"
+    if not f.exists(): continue
+    _,_,vw,vh=map(float,re.search(r'viewBox="([^"]+)"',f.read_text(encoding='utf-8')).group(1).split())
+    ar=vw/vh; alto=min(46,max(20,(3600/ar)**.5))*o.get('escala',1); ancho=alto*ar
+    LOGOS+=f".lg-{o['logo']}{{--w:{ancho:.0f};--h:{alto:.0f};background-image:url(data:image/svg+xml;base64,{b64(f)})}}"
+    strip+=f'<li><span class="lg lg-{o["logo"]}" role="img" aria-label="{e(o["nombre"])}"></span></li>'
+    strip2+=f'<li><span class="lg lg-{o["logo"]}"></span></li>'
 fonts=''.join(f"@font-face{{font-family:'PJS';font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,{b64(F%s)}) format('woff2');unicode-range:{r}}}" for s,r in (('latin','U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193'),('latin-ext','U+0100-024F,U+1E00-1EFF')))
 WI=icon('whatsapp-logo','fill'); LI=icon('linkedin-logo','fill')
 data=[{k:m[k] for k in ('slug','name','country','role','courses','company','headline','bio','high','li','ini','tone','photo','cc')} for m in MENTORS]
@@ -55,17 +64,16 @@ page=f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mentores de la Maestría en UX, Universidad Icesi</title>
 <meta name="description" content="Conoce a los {N} mentores de la Maestría en Creación de Experiencias Digitales UX de la Universidad Icesi.">
-<style>{fonts}:root{{--hero:url(data:image/webp;base64,{b64('assets/hero.webp')})}}{CSS}{FLAGS}</style></head><body>
+<style>{fonts}:root{{--hero:url(data:image/webp;base64,{b64('assets/hero.webp')})}}{CSS}{FLAGS}{LOGOS}</style></head><body>
 <header class="hero">
  <div class="wrap nav"><img class="logo" src="{LOGO_NEG}" alt="Universidad Icesi">
-  <a class="btn ghost navbtn" href="{WA_GEN}" target="_blank" rel="noopener">{WI}<span>Hablar por WhatsApp</span></a></div>
+  <a class="btn primary navbtn" href="{PROGRAM}" target="_blank" rel="noopener"><span>Ver el programa</span>{icon("arrow-up-right")}</a></div>
  <div class="wrap hero-grid">
   <div class="intro">
-   <h1><span class="pre">Maestría en</span> Creación de<br>Experiencias<br>Digitales <em>UX</em></h1>
-   <p class="tagline">Aprende UX con quienes lo hacen</p>
-   <p class="lead">{N} mentores de {NP} países diseñaron sus clases. Cada encuentro en vivo es una mentoría.</p>
-   <div class="actions"><a class="btn primary" href="{WA_GEN}" target="_blank" rel="noopener">{WI}<span>Hablar por WhatsApp</span></a>
-   <a class="btn ghost" href="#mentores" data-scroll="mentores"><span>Conocer a los mentores</span></a></div>
+   <h1>Aprende UX con <em>quienes lo hacen</em></h1>
+   <p class="lead">{N} mentores de {NP} países diseñaron las clases de la Maestría en Creación de Experiencias Digitales UX. Cada encuentro en vivo es una mentoría.</p>
+   <div class="actions"><a class="btn ghost" href="#mentores" data-scroll="mentores"><span>Conocer a los mentores</span></a>
+   <a class="btn ghost" href="{WA_GEN}" target="_blank" rel="noopener">{WI}<span>Hablar por WhatsApp</span></a></div>
   </div>
   <div class="mosaic">{mosaic}</div>
  </div>
@@ -73,7 +81,7 @@ page=f'''<!DOCTYPE html>
 <main>
 <section class="places" aria-label="Organizaciones en la trayectoria de los mentores">
  <p class="wrap">Su experiencia viene de</p>
- <div class="marquee"><ul>{strip}</ul><ul aria-hidden="true">{strip}</ul></div>
+ <div class="marquee"><ul>{strip}</ul><ul aria-hidden="true">{strip2}</ul></div>
 </section>
 <section class="wrap mentors" id="mentores">
  <h2>Conoce a tus mentores</h2>
@@ -91,12 +99,10 @@ page=f'''<!DOCTYPE html>
   <li class="reveal"><h3>Con respaldo pedagógico</h3><p>Expertos en diseño instruccional y pedagogía tutelan ese diseño, para convertir la experiencia profesional en una ruta de aprendizaje.</p></li>
   <li class="reveal"><h3>Competencias que son un compromiso</h3><p>Detrás de cada curso están las competencias con las que nos comprometemos con nuestros graduados.</p></li>
   <li class="reveal" style="--d:60ms"><h3>Te acompañan en vivo</h3><p>Cada sesión sincrónica es una oportunidad para llevar tus preguntas y recibir mentoría.</p></li>
-  <li class="reveal" style="--d:120ms"><h3>Estudias a tu ritmo</h3><p>Programa virtual con contenido asincrónico y encuentros semanales en línea.</p></li>
  </ol>
 </div></section>
 <section class="close"><div class="wrap close-in">
  <h2 class="reveal">Tu próxima mentoría empieza con una conversación</h2>
- <dl><div><dt>Modalidad</dt><dd>Virtual</dd></div><div><dt>Duración</dt><dd>3 semestres</dd></div><div><dt>Créditos</dt><dd>38</dd></div></dl>
  <div class="actions"><a class="btn primary" href="{WA_GEN}" target="_blank" rel="noopener">{WI}<span>Hablar por WhatsApp</span></a>
  <a class="btn ghost" href="{PROGRAM}" target="_blank" rel="noopener"><span>Ver el programa</span>{icon("arrow-up-right")}</a></div>
 </div></section>

@@ -24,19 +24,75 @@
     ]
   ],
   "organizaciones": [
-    "EPAM Systems",
-    "NTT DATA",
-    "BCP",
-    "Walmart",
-    "ChileAtiende",
-    "Universidad Católica de Chile",
-    "Monks",
-    "DesignOps Latam",
-    "Globant",
-    "Accenture",
-    "Kushki",
-    "IDA",
-    "Ilógica",
-    "Universidad de Monterrey"
+    {
+      "nombre": "EPAM Systems",
+      "logo": "epam",
+      "escala": 1
+    },
+    {
+      "nombre": "NTT DATA",
+      "logo": "ntt-data",
+      "escala": 1
+    },
+    {
+      "nombre": "BCP",
+      "logo": "bcp",
+      "escala": 1
+    },
+    {
+      "nombre": "Walmart",
+      "logo": "walmart",
+      "escala": 1
+    },
+    {
+      "nombre": "ChileAtiende",
+      "logo": "chileatiende",
+      "escala": 1.12
+    },
+    {
+      "nombre": "Universidad Católica de Chile",
+      "logo": "uc-chile",
+      "escala": 1.18
+    },
+    {
+      "nombre": "Monks",
+      "logo": "monks",
+      "escala": 0.95
+    },
+    {
+      "nombre": "DesignOps Latam",
+      "logo": "designops-latam",
+      "escala": 1
+    },
+    {
+      "nombre": "Globant",
+      "logo": "globant",
+      "escala": 0.95
+    },
+    {
+      "nombre": "Accenture",
+      "logo": "accenture",
+      "escala": 1
+    },
+    {
+      "nombre": "Kushki",
+      "logo": "kushki",
+      "escala": 1
+    },
+    {
+      "nombre": "IDA",
+      "logo": "ida",
+      "escala": 0.95
+    },
+    {
+      "nombre": "Ilógica",
+      "logo": "ilogica",
+      "escala": 0.95
+    },
+    {
+      "nombre": "Universidad de Monterrey",
+      "logo": "udem",
+      "escala": 1
+    }
   ]
 }

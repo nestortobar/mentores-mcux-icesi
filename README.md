@@ -11,6 +11,7 @@ Landing page de los mentores de la Maestría en Creación de Experiencias Digita
 | `assets/fotos/` | Una foto por mentor, nombrada con su `slug` |
 | `assets/hero.webp` | Imagen de portada en duotono |
 | `assets/logo-icesi-negativo.svg` | Logo institucional |
+| `assets/logos/` | Marcas de la franja de trayectoria, en un solo tono |
 | `src/build.py` | Genera la página. Los textos de las secciones están aquí |
 | `src/style.css`, `src/app.js` | Estilos e interacción |
 | `docs/index.html` | Página generada y publicable |
@@ -37,6 +38,8 @@ No edites `docs/index.html` a mano: se sobrescribe en cada generación.
 - **Director:** el `slug` indicado en `director` siempre queda de último.
 
 El número de mentores y de países se calcula solo.
+
+- **Marcas:** la franja muestra solo las organizaciones de `organizaciones` que tienen su archivo `assets/logos/<logo>.svg`. El SVG necesita `viewBox` ajustado al dibujo; `escala` corrige su tamaño visual. Los logos son marcas de sus titulares.
 
 ## Publicar con GitHub Pages
 
